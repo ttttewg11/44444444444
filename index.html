@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ระบบจัดการข้อมูลโครงการ</title>
+
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<div class="container">
+<div class="header">
+<h1>1. ยุทธศาสตร์การส่งเสริมการมีส่วนร่วมในการจัดการศึกษา</h1>
+<h2>1.1กลยุทธ์ส่งเสริมและสนับสนุนชุมชนในการศึกษาภาคเรียนและภาคเอกชนให้มีการพัฒนาคุณภาพการศึกษาอย่างต่อเนื่องและมีประสิทธิภาพในการจัดการศึกษา</h2>
+</div>
+<div class="form-section">
+<div class="section-title">เพิ่มข้อมูลโครงการ/กิจกรรม</div>
+<form id="projectForm">
+<div class="form-row">
+<div class="form-group">
+<label for="projectName">โครงการ/กิจกรรม</label>
+<input id="projectName" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="objective">วัตถุประสงค์</label>
+<textarea id="objective" required=""></textarea>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="target">เป้าหมาย (ผลผลิตของโครงการ)</label>
+<textarea id="target" required=""></textarea>
+</div>
+<div class="form-group">
+<label for="kpi">ตัวชี้วัด (KPI)</label>
+<textarea id="kpi" required=""></textarea>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="result">ผลที่คาดว่าจะได้รับ</label>
+<textarea id="result" required=""></textarea>
+</div>
+</div>
+<div class="section-title">งบประมาณแยกตามปี (บาท)</div>
+<div class="form-row">
+<div class="form-group">
+<label for="budget2566">2566</label>
+<input id="budget2566" min="0" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label for="budget2567">2567</label>
+<input id="budget2567" min="0" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label for="budget2568">2568</label>
+<input id="budget2568" min="0" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label for="budget2569">2569</label>
+<input id="budget2569" min="0" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label for="budget2570">2570</label>
+<input id="budget2570" min="0" step="1" type="number"/>
+</div>
+</div>
+<div class="form-row">
+<button class="btn" type="submit">เพิ่มข้อมูล</button>
+<button class="btn btn-danger" onclick="clearForm()" type="button">ล้างข้อมูล</button>
+</div>
+</form>
+</div>
+<div class="search-section">
+<div class="section-title">ค้นหาข้อมูล</div>
+<div class="form-row">
+<div class="form-group">
+<input id="searchInput" placeholder="ค้นหาโครงการ, วัตถุประสงค์, หรือเป้าหมาย..." type="text"/>
+</div>
+<div class="form-group">
+<select id="yearFilter">
+<option value="">ทุกปี</option>
+<option value="2566">2566</option>
+<option value="2567">2567</option>
+<option value="2568">2568</option>
+<option value="2569">2569</option>
+<option value="2570">2570</option>
+</select>
+</div>
+<button class="btn btn-secondary" onclick="clearSearch()" type="button">ล้างการค้นหา</button>
+</div>
+</div>
+<div class="table-container">
+<table class="data-table" id="dataTable">
+<thead>
+<tr>
+<th class="number-col" rowspan="2">ที่</th>
+<th class="project-col" rowspan="2">โครงการ/กิจกรรม</th>
+<th class="objective-col" rowspan="2">วัตถุประสงค์</th>
+<th class="target-col" rowspan="2">เป้าหมาย<br/>(ผลผลิตของโครงการ)</th>
+<th class="year-header" colspan="5">งบประมาณและแหล่งที่มา</th>
+<th class="kpi-col" rowspan="2">ตัวชี้วัด<br/>(KPI)</th>
+<th class="result-col" rowspan="2">ผลที่คาดว่าจะได้รับ</th>
+<th class="number-col" rowspan="2">จัดการ</th>
+</tr>
+<tr>
+<th class="budget-col">2566<br/>(บาท)</th>
+<th class="budget-col">2567<br/>(บาท)</th>
+<th class="budget-col">2568<br/>(บาท)</th>
+<th class="budget-col">2569<br/>(บาท)</th>
+<th class="budget-col">2570<br/>(บาท)</th>
+</tr>
+</thead>
+<tbody id="tableBody">
+<tr>
+<td class="empty-state" colspan="11">ยังไม่มีข้อมูลโครงการ กรุณาเพิ่มข้อมูลโครงการใหม่</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<script src="script.js"></script></body>
+</html>
